@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Secret Santa Gift Exchange</title>
+  <title>Secret Santa Wheel</title>
   <style>
     :root {
       --bg-deep: #04150f;
       --bg-pine: #092c20;
       --bg-pine-light: #124734;
       --crimson: #b91c1c;
-      --crimson-bright: #dc2626;
       --crimson-dark: #991b1b;
       --emerald: #065f46;
       --emerald-bright: #047857;
@@ -60,50 +59,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: #064e3b;
+      color: #ecfdf5;
+      border: 1px solid #34d399;
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.18);
     }
-    .toast.hidden { display: none; }
-    .toast-info { background: #0f172a; color: #f8fafc; }
-    .toast-success { background: #064e3b; color: #ecfdf5; border-color: #34d399; }
     .toast-error { background: #7f1d1d; color: #fef2f2; border-color: #f87171; }
-    .toast-close {
-      background: transparent;
-      border: none;
-      color: inherit;
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 2px 6px;
-    }
+    .toast-close { background: none; border: none; color: inherit; cursor: pointer; font-size: 0.9rem; }
 
-    .app-shell {
-      position: relative;
-      z-index: 10;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 28px 16px 56px;
-    }
-
+    .app-shell { position: relative; z-index: 10; max-width: 680px; margin: 0 auto; padding: 28px 16px 56px; }
     .app-header { text-align: center; margin-bottom: 24px; }
+
     .lights-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
-    .bulb {
-      width: 11px;
-      height: 15px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      animation: twinkle 1.8s infinite ease-in-out;
-    }
+    .bulb { width: 11px; height: 15px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: twinkle 1.8s infinite ease-in-out; }
     .bulb-red { background: #ef4444; box-shadow: 0 0 12px #ef4444; }
     .bulb-gold { background: #fde047; box-shadow: 0 0 12px #fde047; }
     .bulb-green { background: #34d399; box-shadow: 0 0 12px #34d399; }
-    @keyframes twinkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.86); }
-    }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
@@ -126,39 +101,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .header-subtitle {
-      color: rgba(209, 250, 229, 0.88);
-      font-size: 0.95rem;
-      max-width: 460px;
-      margin: 8px auto 0;
-    }
-
-    .header-actions-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #e2e8f0;
-    }
-    .status-chip-live {
-      background: rgba(6, 95, 70, 0.75);
-      border-color: rgba(52, 211, 153, 0.5);
-      color: #a7f3d0;
-    }
+    .header-subtitle { color: rgba(209, 250, 229, 0.88); font-size: 0.95rem; max-width: 460px; margin: 8px auto 0; }
 
     .card {
       background: var(--card-bg);
@@ -170,21 +113,6 @@
     @media (min-width: 640px) { .card { padding: 32px; } }
     .hidden { display: none !important; }
 
-    .resume-banner {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 18px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .resume-tag { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #fcd34d; }
-    .resume-text { font-size: 0.88rem; font-weight: 600; color: #ffffff; }
-
     .card-header {
       display: flex;
       align-items: flex-start;
@@ -194,22 +122,14 @@
       margin-bottom: 22px;
       border-bottom: 1px solid #f1f5f9;
     }
-    .card-title { font-size: 1.35rem; font-weight: 800; color: #0f172a; line-height: 1.25; }
+    .card-title { font-size: 1.35rem; font-weight: 800; color: #0f172a; }
     .card-desc { font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; }
 
     .form-stack { display: flex; flex-direction: column; gap: 18px; }
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .field-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #475569;
-      margin-bottom: 6px;
-    }
+    .field-label { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 6px; }
     .label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 
     .text-input, .textarea-input {
@@ -218,57 +138,26 @@
       border-radius: var(--radius-md);
       padding: 10px 14px;
       font-size: 0.92rem;
-      font-weight: 500;
       color: #0f172a;
-      background: #ffffff;
+      background: #fff;
       font-family: inherit;
     }
-    .text-input:focus, .textarea-input:focus {
-      outline: none;
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
-    }
+    .text-input:focus, .textarea-input:focus { outline: none; border-color: var(--crimson); }
 
     .input-row { display: flex; gap: 8px; }
-    .wishlist-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
-    @media (min-width: 560px) { .wishlist-row { grid-template-columns: 1fr 1.35fr; } }
+    .link-btn { background: none; border: none; color: var(--crimson); font-size: 0.78rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
 
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--crimson);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .bulk-box {
-      margin-top: 10px;
-      padding: 14px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius-lg);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .bulk-box { margin-top: 10px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 10px; }
     .bulk-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-    .chips-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      min-height: 86px;
-    }
+    .chips-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-lg); padding: 14px; min-height: 84px; }
     .empty-hint { text-align: center; color: #94a3b8; font-size: 0.82rem; padding: 14px 8px; }
     .chips-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #cbd5e1;
       border-radius: 999px;
       padding: 6px 12px;
@@ -276,67 +165,7 @@
       font-weight: 700;
       color: #1e293b;
     }
-    .chip-meta { display: block; font-size: 0.7rem; color: #047857; font-weight: 600; }
-    .chip-remove {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .rule-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: var(--radius-lg);
-    }
-    .rule-title { font-size: 0.88rem; font-weight: 700; color: #0f172a; }
-    .rule-sub { font-size: 0.76rem; color: #64748b; margin-top: 2px; }
-
-    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: #cbd5e1;
-      border-radius: 999px;
-      transition: 0.2s;
-    }
-    .slider::before {
-      position: absolute;
-      content: "";
-      height: 20px;
-      width: 20px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-    .switch input:checked + .slider { background-color: var(--crimson); }
-    .switch input:checked + .slider::before { transform: translateX(20px); }
-
-    .privacy-note {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 13px 15px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: var(--radius-lg);
-      font-size: 0.79rem;
-      color: #064e3b;
-    }
+    .chip-remove { background: #fee2e2; color: #b91c1c; border: none; width: 20px; height: 20px; border-radius: 50%; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
 
     .btn {
       display: inline-flex;
@@ -348,14 +177,13 @@
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-emerald { background: var(--emerald); color: #ffffff; padding: 10px 18px; font-size: 0.88rem; }
+    .btn-emerald { background: var(--emerald); color: #fff; padding: 10px 18px; font-size: 0.88rem; }
     .btn-emerald:hover:not(:disabled) { background: var(--emerald-bright); }
     .btn-crimson {
-      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #991b1b 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #991b1b 100%);
+      color: #fff;
       padding: 14px 22px;
       font-size: 1rem;
       font-weight: 800;
@@ -363,49 +191,11 @@
       box-shadow: 0 10px 24px rgba(153, 27, 27, 0.32);
     }
     .btn-gold { background: linear-gradient(135deg, #fde047, #eab308); color: #0f172a; padding: 10px 16px; font-size: 0.82rem; font-weight: 800; }
-    .btn-dark { background: #0f172a; color: #ffffff; padding: 10px 16px; font-size: 0.82rem; }
-    .btn-outline { background: #ffffff; color: #334155; border: 1.5px solid #cbd5e1; padding: 9px 15px; font-size: 0.82rem; }
+    .btn-dark { background: #0f172a; color: #fff; padding: 10px 16px; font-size: 0.82rem; }
+    .btn-outline { background: #fff; color: #334155; border: 1.5px solid #cbd5e1; padding: 9px 15px; font-size: 0.82rem; }
     .btn-sm { padding: 8px 12px; font-size: 0.78rem; border-radius: 10px; }
 
     .setup-cta-group { display: flex; flex-direction: column; gap: 10px; }
-    .demo-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #94a3b8;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .demo-divider::before, .demo-divider::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }
-
-    .dash-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #d1fae5;
-      color: #065f46;
-      margin-bottom: 6px;
-    }
-    .progress-pill { background: #f1f5f9; border-radius: var(--radius-lg); padding: 10px 16px; text-align: center; }
-    .progress-num { font-size: 1.15rem; font-weight: 800; color: var(--crimson); }
-    .progress-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: #64748b; }
-
-    .spoiler-banner {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 13px 15px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: var(--radius-lg);
-      font-size: 0.8rem;
-      color: #78350f;
-      margin-bottom: 18px;
-    }
 
     .links-list { display: flex; flex-direction: column; gap: 12px; }
     .person-card {
@@ -417,54 +207,20 @@
       flex-direction: column;
       gap: 12px;
     }
-    @media (min-width: 600px) {
-      .person-card { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
+    @media (min-width: 600px) { .person-card { flex-direction: row; align-items: center; justify-content: space-between; } }
     .person-name { font-size: 1rem; font-weight: 800; color: #0f172a; }
-    .status-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .status-tag { display: inline-flex; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; margin-left: 6px; }
     .status-drawn { background: #d1fae5; color: #065f46; }
     .status-waiting { background: #fef3c7; color: #92400e; }
-    .person-sub { font-size: 0.74rem; font-weight: 600; color: #047857; margin-top: 2px; }
-    .person-url {
-      font-size: 0.72rem;
-      color: #94a3b8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 320px;
-      margin-top: 2px;
-    }
+    .person-url { font-size: 0.72rem; color: #64748b; font-family: monospace; word-break: break-all; max-width: 340px; margin-top: 4px; }
     .person-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 
-    .dash-footer {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid #f1f5f9;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .dash-footer-left { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dash-footer { margin-top: 22px; padding-top: 18px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
     .center-view { text-align: center; }
-    .event-pill {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #fee2e2;
-      color: #b91c1c;
-      margin-bottom: 10px;
-    }
-    .greeting-title { font-size: clamp(1.5rem, 4.5vw, 2rem); font-weight: 800; color: #0f172a; line-height: 1.2; }
-    .greeting-name { color: #b91c1c; }
+    .greeting-title { font-size: clamp(1.5rem, 4.5vw, 2rem); font-weight: 800; color: #0f172a; }
+    .greeting-name { color: var(--crimson); }
     .greeting-sub { font-size: 0.9rem; color: #475569; max-width: 440px; margin: 8px auto 0; }
-    .budget-line { font-size: 0.8rem; font-weight: 700; color: #065f46; margin-top: 6px; }
 
     .pool-pill {
       display: inline-flex;
@@ -477,116 +233,35 @@
       color: #065f46;
       font-size: 0.78rem;
       font-weight: 700;
-      margin: 18px 0 22px;
+      margin: 16px 0 20px;
     }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
 
-    .wheel-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-    .wheel-wrap { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1; margin: 0 auto; }
+    .wheel-stage { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .wheel-wrap { position: relative; width: 100%; max-width: 330px; aspect-ratio: 1 / 1; margin: 0 auto; }
     .wheel-pointer { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); z-index: 20; }
-    .wheel-rim {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      padding: 10px;
-      background: linear-gradient(145deg, #fde047, #b45309, #facc15, #78350f);
-    }
+    .wheel-rim { width: 100%; height: 100%; border-radius: 50%; padding: 10px; background: linear-gradient(145deg, #fde047, #b45309, #facc15); }
     #wheelCanvas { width: 100%; height: 100%; border-radius: 50%; display: block; background: #0a291e; }
-
-    .spin-controls { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px; }
-    .spin-meta { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 0.78rem; color: #64748b; }
-    .sound-btn { background: none; border: none; font-size: 0.78rem; font-weight: 700; color: #334155; cursor: pointer; }
 
     .result-card {
       max-width: 420px;
       margin: 0 auto;
       border-radius: 24px;
-      background: linear-gradient(180deg, #064e3b 0%, #022c22 55%, #020617 100%);
-      color: #ffffff;
+      background: linear-gradient(180deg, #064e3b 0%, #022c22 60%, #020617 100%);
+      color: #fff;
       padding: 28px 22px;
       border: 2px solid rgba(250, 204, 21, 0.65);
     }
-    .result-tag { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: #fde047; margin-top: 6px; }
-    .result-sub { font-size: 0.88rem; color: rgba(209, 250, 229, 0.88); margin-top: 8px; }
-    .recipient-box {
-      margin: 16px 0;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(253, 224, 71, 0.45);
-    }
-    .recipient-name { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 800; color: #fde047; }
-    .wishlist-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px dashed rgba(253, 224, 71, 0.55);
-      font-size: 0.82rem;
-      color: #fef9c3;
-      text-align: left;
-    }
-    .result-note { font-size: 0.78rem; color: #a7f3d0; background: rgba(0, 0, 0, 0.28); border-radius: 10px; padding: 9px 12px; margin-top: 10px; }
-    .result-disclaimer { font-size: 0.73rem; color: rgba(167, 243, 208, 0.78); margin-top: 10px; }
-
-    .fallback-grid { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 440px; margin: 18px auto 0; text-align: left; }
-    @media (min-width: 520px) { .fallback-grid { grid-template-columns: 1fr 1fr; } }
-    .fallback-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(2, 6, 23, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 22px;
-      padding: 24px;
-      border: 2px solid #eab308;
-    }
-    .modal-steps { margin: 12px 0 18px 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: #334155; }
-    .code-snippet {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 12px;
-      border-radius: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      overflow-x: auto;
-      white-space: pre;
-      margin-bottom: 14px;
-    }
+    .recipient-box { margin: 16px 0; padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(253, 224, 71, 0.45); }
+    .recipient-name { font-family: Georgia, serif; font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 800; color: #fde047; }
   </style>
 </head>
 <body>
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <div id="toastBanner" class="toast toast-info hidden" role="status">
+  <div id="toastBanner" class="toast hidden" role="status">
     <span id="toastMessage"></span>
-    <button type="button" id="toastClose" class="toast-close" aria-label="Close notification">✕</button>
+    <button type="button" id="toastClose" class="toast-close" aria-label="Close">✕</button>
   </div>
 
   <main class="app-shell">
@@ -603,65 +278,14 @@
       <div class="pill-badge">🎄 North Pole Gift Exchange ✨</div>
       <h1 class="main-title">Secret Santa Wheel</h1>
       <p id="headerSubtitle" class="header-subtitle">Spin the mystery holiday wheel to claim your secret recipient!</p>
-      <div class="header-actions-bar">
-        <span id="dbStatusBadge" class="status-chip">
-          <span>●</span>
-          <span id="dbStatusText">Local / Demo Mode</span>
-        </span>
-        <button type="button" id="btnOpenFirebaseGuide" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:999px;">
-          ⚙️ Firebase Setup Guide
-        </button>
-        <button type="button" id="btnHeaderHostExchange" class="btn btn-sm" style="background:rgba(254,240,138,0.16);color:#fef08a;border:1px solid rgba(253,224,71,0.55);border-radius:999px;">
-          🎄 Host Your Own Secret Santa
-        </button>
-      </div>
     </header>
 
-    <div id="firebaseGuideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-      <div class="modal-card">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
-          <div>
-            <span class="dash-badge">Multi-Device Cloud Sync</span>
-            <h2 class="card-title">Firebase Realtime Database Setup</h2>
-          </div>
-          <button type="button" id="btnCloseFirebaseGuide" class="btn btn-outline btn-sm">✕</button>
-        </div>
-        <p class="card-desc" style="margin-top:8px;">
-          Add your Firebase Realtime Database URL in <code>FIREBASE_CONFIG</code> so spins sync across separate phones and devices.
-        </p>
-        <ol class="modal-steps">
-          <li>Create a free project in the Firebase Console and add a Realtime Database.</li>
-          <li>Copy your <code>databaseURL</code> into <code>FIREBASE_CONFIG</code> inside <code>index.html</code>.</li>
-          <li>Commit the updated <code>index.html</code> to GitHub Pages.</li>
-        </ol>
-        <div class="code-snippet">const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  appId: ""
-};</div>
-        <div style="display:flex;justify-content:flex-end;">
-          <button type="button" id="btnDismissFirebaseGuide" class="btn btn-emerald btn-sm">Got It</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- VIEW 1: ORGANIZER SETUP -->
     <section id="viewOrganizerSetup">
-      <div id="resumeRoomCard" class="resume-banner hidden">
-        <div>
-          <div class="resume-tag">Active Exchange Found</div>
-          <div id="resumeRoomLabel" class="resume-text">Return to your Secret Santa link dashboard</div>
-        </div>
-        <button type="button" id="btnResumeRoom" class="btn btn-gold">Open Link Dashboard →</button>
-      </div>
-
       <div class="card">
         <div class="card-header">
           <div>
             <h2 class="card-title">Host Setup</h2>
-            <p class="card-desc">Add your group and generate private spin links for everyone.</p>
+            <p class="card-desc">Add participants and generate a personal link for each person.</p>
           </div>
           <span style="font-size: 2rem;" aria-hidden="true">🎁</span>
         </div>
@@ -674,7 +298,7 @@
             </div>
             <div>
               <label for="inputBudgetNote" class="field-label">Gift Budget / Note (Optional)</label>
-              <input id="inputBudgetNote" type="text" class="text-input" placeholder="e.g., $30 limit • Exchange Dec 24" />
+              <input id="inputBudgetNote" type="text" class="text-input" placeholder="e.g., $40 limit" />
             </div>
           </div>
 
@@ -686,21 +310,14 @@
               <button type="button" id="btnToggleBulk" class="link-btn">Paste a list</button>
             </div>
 
-            <div id="singleAddBox" class="input-row">
+            <div class="input-row">
               <input id="inputParticipantName" type="text" class="text-input" placeholder="Enter a participant's name..." />
-              <button type="button" id="btnAddParticipant" class="btn btn-emerald" style="flex-shrink:0;">+ Add</button>
-            </div>
-
-            <div class="wishlist-row">
-              <input id="inputParticipantWishlist" type="text" class="text-input" placeholder="Optional wishlist / gift idea..." />
-              <input id="inputParticipantNote" type="text" class="text-input" placeholder="Optional gift note..." />
+              <button type="button" id="btnAddParticipant" class="btn btn-emerald">+ Add</button>
             </div>
 
             <div id="bulkAddBox" class="bulk-box hidden">
-              <label for="textareaBulkNames" class="field-label" style="margin-bottom:0;">
-                Paste names separated by commas or new lines
-              </label>
-              <textarea id="textareaBulkNames" rows="3" class="textarea-input" placeholder="Alice, Bob, Charlie&#10;Dana"></textarea>
+              <label for="textareaBulkNames" class="field-label" style="margin-bottom:0;">Paste names (comma or new line separated)</label>
+              <textarea id="textareaBulkNames" rows="3" class="textarea-input" placeholder="Thomas, Colin, Wade"></textarea>
               <div class="bulk-actions">
                 <button type="button" id="btnCancelBulk" class="btn btn-outline btn-sm">Cancel</button>
                 <button type="button" id="btnApplyBulk" class="btn btn-emerald btn-sm">Add Names</button>
@@ -709,97 +326,49 @@
           </div>
 
           <div class="chips-box">
-            <div id="emptyParticipantsHint" class="empty-hint">
-              No participants yet. Add at least 3 names (include yourself if you're playing!).
-            </div>
+            <div id="emptyParticipantsHint" class="empty-hint">Add at least 3 participant names to start.</div>
             <ul id="setupParticipantList" class="chips-list"></ul>
-          </div>
-
-          <div class="rule-box">
-            <div>
-              <div class="rule-title">Prevent self-matching</div>
-              <div class="rule-sub">Guarantees nobody draws themselves & prevents last-person deadlocks.</div>
-            </div>
-            <label class="switch" aria-label="Prevent self-matching">
-              <input id="toggleNoSelfMatch" type="checkbox" checked />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <div class="privacy-note">
-            <span>🔒</span>
-            <p>
-              <strong>Complete Mystery Guaranteed:</strong> Other players' names stay hidden on the wheel, and each drawn name is removed from the pool as people spin.
-            </p>
           </div>
 
           <div class="setup-cta-group">
             <button type="button" id="btnCreateRoom" class="btn btn-crimson">
               <span>🎅</span>
-              <span>Create Secret Santa & Generate Links</span>
+              <span>Create Secret Santa &amp; Generate Links</span>
             </button>
-
-            <div class="demo-divider">or test immediately</div>
-
-            <button type="button" id="btnQuickDemo" class="btn btn-outline" style="width:100%; padding:11px 16px;">
-              <span>⚡</span>
-              <span>Quick Demo Mode (4 Sample Players)</span>
+            <button type="button" id="btnQuickDemo" class="btn btn-outline">
+              ⚡ Quick Demo Mode (4 Sample Players)
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: ORGANIZER LINK DASHBOARD -->
     <section id="viewOrganizerDashboard" class="hidden">
       <div class="card">
         <div class="card-header">
           <div>
-            <span class="dash-badge">Organizer Dashboard</span>
             <h2 id="dashEventName" class="card-title">Secret Santa</h2>
             <p id="dashBudgetNote" class="card-desc"></p>
           </div>
-          <div class="progress-pill">
-            <div id="dashProgressCount" class="progress-num">0 / 0</div>
-            <div class="progress-label">Spun So Far</div>
-          </div>
-        </div>
-
-        <div class="spoiler-banner">
-          <span>🤫</span>
-          <p>
-            <strong>Spoiler-Free Links:</strong> Each link greets that participant by name and keeps matches hidden.
-          </p>
+          <div style="text-align:right;font-weight:800;color:var(--crimson);" id="dashProgressCount">0 / 0 spun</div>
         </div>
 
         <div id="dashLinksList" class="links-list"></div>
 
         <div class="dash-footer">
-          <div class="dash-footer-left">
-            <button type="button" id="btnCopyAdminLink" class="btn btn-gold btn-sm">🔑 Copy Admin Link</button>
-            <button type="button" id="btnCopyAllLinks" class="btn btn-dark btn-sm">📋 Copy All Links</button>
-          </div>
-          <button type="button" id="btnNewExchange" class="btn btn-outline btn-sm">+ Start Another Exchange</button>
+          <button type="button" id="btnCopyAllLinks" class="btn btn-dark btn-sm">📋 Copy All Links</button>
+          <button type="button" id="btnNewExchange" class="btn btn-outline btn-sm">+ New Exchange</button>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: PARTICIPANT WHEEL VIEW -->
     <section id="viewParticipant" class="hidden">
       <div class="card center-view">
-        <span id="partEventBadge" class="event-pill">Secret Santa</span>
         <h2 id="partGreetingHeading" class="greeting-title">
           Merry Christmas, <span id="partNameDisplay" class="greeting-name">Friend</span>! 🎅
         </h2>
-        <p id="partWelcomeSubtext" class="greeting-sub">
-          Spin the Secret Santa wheel below to discover who you're gifting this Christmas.
-        </p>
-        <p id="partBudgetDisplay" class="budget-line"></p>
-
-        <div class="pool-pill">
-          <span class="pulse-dot"></span>
-          <span id="partPoolStatusText">Loading exchange status...</span>
-        </div>
+        <p id="partWelcomeSubtext" class="greeting-sub">Spin the mystery wheel to draw your recipient.</p>
+        <div class="pool-pill"><span id="partPoolStatusText">Ready to spin</span></div>
 
         <div id="wheelStage" class="wheel-stage">
           <div class="wheel-wrap">
@@ -809,74 +378,24 @@
                 <circle cx="18" cy="11" r="4" fill="#fef08a"/>
               </svg>
             </div>
-            <div class="wheel-rim">
-              <canvas id="wheelCanvas"></canvas>
-            </div>
+            <div class="wheel-rim"><canvas id="wheelCanvas"></canvas></div>
           </div>
-
-          <div class="spin-controls">
-            <button type="button" id="btnSpinWheel" class="btn btn-crimson">
-              <span>🎡</span>
-              <span id="btnSpinText">Spin the Wheel!</span>
-            </button>
-            <div class="spin-meta">
-              <span>🎁 Other names stay hidden</span>
-              <span>•</span>
-              <button type="button" id="btnToggleSound" class="sound-btn">
-                <span id="soundIcon">🔊</span>
-                <span id="soundLabel">Sound On</span>
-              </button>
-            </div>
-          </div>
+          <button type="button" id="btnSpinWheel" class="btn btn-crimson">🎡 <span id="btnSpinText">Spin the Wheel!</span></button>
         </div>
 
         <div id="resultStage" class="hidden">
           <div class="result-card">
-            <div style="font-size:2.2rem;">🎁✨</div>
-            <div id="resultGreetingBanner" class="result-tag">Your Secret Santa Match</div>
-            <p class="result-sub">You are buying a Christmas gift for:</p>
+            <div style="font-size:2rem;">🎁✨</div>
+            <p style="margin-top:8px;opacity:0.9;">You are buying a Christmas gift for:</p>
             <div class="recipient-box">
               <div id="assignedRecipientName" class="recipient-name">—</div>
             </div>
-            <div id="recipientWishlistBox" class="wishlist-box hidden"></div>
-            <p id="resultNoteBox" class="result-note"></p>
-            <p class="result-disclaimer">
-              Keep it secret! Revisit this personal link anytime to view your match.
-            </p>
-            <div style="margin-top:16px;">
-              <button type="button" id="btnParticipantHostExchange" class="btn btn-gold btn-sm" style="width:100%;">
-                🎄 Host Your Own Secret Santa
-              </button>
-            </div>
+            <p style="font-size:0.78rem;opacity:0.8;">Keep it secret! Revisit this link anytime to view your match.</p>
           </div>
         </div>
 
-        <div id="backToOrganizerWrap" class="hidden" style="margin-top: 20px;">
-          <button type="button" id="btnBackToDash" class="link-btn" style="color:#065f46;">
-            ← Return to Organizer Link Dashboard
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: ROOM FALLBACK SELECTOR -->
-    <section id="viewRoomFallback" class="hidden">
-      <div class="card center-view">
-        <span id="fallbackEventBadge" class="event-pill">Secret Santa Room</span>
-        <h2 class="greeting-title" style="font-size:1.5rem;">Select Your Name to Open Your Link 🎄</h2>
-        <p class="greeting-sub">Tap your name below to jump to your personal wheel.</p>
-        <div id="fallbackParticipantButtons" class="fallback-grid"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 5: ERROR VIEW -->
-    <section id="viewError" class="hidden">
-      <div class="card center-view">
-        <div style="font-size:2.5rem;margin-bottom:10px;">🎅</div>
-        <h2 id="errorTitle" class="card-title">Link Not Found</h2>
-        <p id="errorDesc" class="greeting-sub">We couldn't find that Secret Santa room.</p>
-        <div style="margin-top:22px;">
-          <button type="button" id="btnGoHome" class="btn btn-emerald">Create a New Secret Santa</button>
+        <div style="margin-top:18px;">
+          <button type="button" id="btnBackToDash" class="link-btn">← Back to Link Dashboard</button>
         </div>
       </div>
     </section>
@@ -886,623 +405,224 @@
     (function () {
       "use strict";
 
-      const FIREBASE_CONFIG = {
-        apiKey: "",
-        authDomain: "",
-        databaseURL: "",
-        projectId: "",
-        appId: ""
-      };
-
-      const STORAGE_PREFIX = "secret_santa_v2_";
-      const LAST_ADMIN_KEY = "secret_santa_last_admin_v2";
+      const PREFIX = "ss_github_v1_";
       const memoryRooms = new Map();
-      const etagCache = new Map();
-      let firebaseAdapter = null;
-      let roomPollTimer = null;
+      let setupNames = [];
+      let activeRoom = null;
+      let activeToken = null;
+      let wheelAngle = 0;
+      let spinning = false;
 
-      function hasRealtimeDatabase() {
-        return Boolean(
-          FIREBASE_CONFIG &&
-          typeof FIREBASE_CONFIG.databaseURL === "string" &&
-          FIREBASE_CONFIG.databaseURL.trim().length > 0
-        );
+      const MYSTERY_SLICES = [
+        { label: "Mystery #1", bg: "#b91c1c", fg: "#fef9c3" },
+        { label: "Mystery #2", bg: "#065f46", fg: "#ffffff" },
+        { label: "Mystery #3", bg: "#ca8a04", fg: "#0f172a" },
+        { label: "Mystery #4", bg: "#991b1b", fg: "#fef08a" },
+        { label: "Mystery #5", bg: "#047857", fg: "#ffffff" },
+        { label: "Mystery #6", bg: "#d97706", fg: "#ffffff" }
+      ];
+
+      function $(id) { return document.getElementById(id); }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
-      function getRtdbRoomUrl(roomId) {
-        const baseUrl = FIREBASE_CONFIG.databaseURL.trim().replace(/\/+$/, "");
-        const authParam = FIREBASE_CONFIG.apiKey ? `?auth=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}` : "";
-        return `${baseUrl}/secret_santa_rooms/${encodeURIComponent(roomId)}.json${authParam}`;
+      function showToast(msg, isErr) {
+        const banner = $("toastBanner");
+        $("toastMessage").textContent = msg;
+        banner.className = isErr ? "toast toast-error" : "toast";
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => banner.classList.add("hidden"), 3000);
       }
 
-      function updateDbStatusBadge() {
-        const badge = document.getElementById("dbStatusBadge");
-        const text = document.getElementById("dbStatusText");
-        if (!badge || !text) return;
-        if (hasRealtimeDatabase()) {
-          badge.classList.add("status-chip-live");
-          text.textContent = "Firebase RTDB Live";
-        } else {
-          badge.classList.remove("status-chip-live");
-          text.textContent = "Local / Demo Mode";
-        }
-      }
-
-      async function fetchRtdbWithEtag(roomId) {
-        if (!hasRealtimeDatabase()) return null;
-        const res = await fetch(getRtdbRoomUrl(roomId), {
-          headers: { "X-Firebase-ETag": "true", "Accept": "application/json" }
+      function showView(id) {
+        ["viewOrganizerSetup", "viewOrganizerDashboard", "viewParticipant"].forEach((v) => {
+          $(v).classList.toggle("hidden", v !== id);
         });
-        if (!res.ok) throw new Error("Firebase GET failed");
-        const etag = res.headers.get("ETag") || etagCache.get(roomId) || null;
-        const data = await res.json();
-        if (etag) etagCache.set(roomId, etag);
-        if (data && typeof data === "object" && data.roomId) {
-          writeLocalRoom(roomId, data);
-          return { data, etag };
-        }
-        return { data: null, etag };
       }
 
-      async function putRtdbWithIfMatch(roomId, roomData, expectedEtag) {
-        if (!hasRealtimeDatabase()) return false;
-        const headers = { "Content-Type": "application/json", "X-Firebase-ETag": "true" };
-        if (expectedEtag) headers["If-Match"] = expectedEtag;
-        const res = await fetch(getRtdbRoomUrl(roomId), {
-          method: "PUT",
-          headers,
-          body: JSON.stringify(roomData)
-        });
-        if (res.status === 412) {
-          const err = new Error("ETAG_CONFLICT");
-          err.code = "ETAG_CONFLICT";
-          throw err;
-        }
-        if (!res.ok) throw new Error("Firebase PUT failed");
-        const nextEtag = res.headers.get("ETag");
-        if (nextEtag) etagCache.set(roomId, nextEtag);
-        const saved = await res.json();
-        writeLocalRoom(roomId, saved || roomData);
-        return true;
+      function randToken(len) {
+        const chars = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let out = "";
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
       }
 
-      function encodeRoomPayload(roomObj) {
+      function encodePayload(obj) {
         try {
-          const json = JSON.stringify(roomObj);
-          const bytes = new TextEncoder().encode(json);
+          const bytes = new TextEncoder().encode(JSON.stringify(obj));
           let bin = "";
           for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
           return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-        } catch (_) {
-          return "";
-        }
+        } catch (_) { return ""; }
       }
 
-      function decodeRoomPayload(encoded) {
+      function decodePayload(str) {
         try {
-          if (!encoded) return null;
-          let b64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+          if (!str) return null;
+          let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
           while (b64.length % 4) b64 += "=";
           const bin = atob(b64);
           const bytes = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
           const parsed = JSON.parse(new TextDecoder().decode(bytes));
-          if (parsed && parsed.roomId && Array.isArray(parsed.participants)) return parsed;
-        } catch (_) {}
-        return null;
+          return parsed && parsed.roomId && Array.isArray(parsed.participants) ? parsed : null;
+        } catch (_) { return null; }
       }
 
-      function getHashRoomPayload() {
-        try {
-          const hash = window.location.hash.replace(/^#/, "");
-          if (!hash) return null;
-          const d = new URLSearchParams(hash).get("d");
-          return d ? decodeRoomPayload(d) : null;
-        } catch (_) {
-          return null;
-        }
+      function saveRoom(room) {
+        memoryRooms.set(room.roomId, room);
+        try { localStorage.setItem(PREFIX + room.roomId, JSON.stringify(room)); } catch (_) {}
       }
 
-      function readLocalRoom(roomId) {
+      function loadRoom(roomId) {
         try {
-          const raw = window.localStorage.getItem(STORAGE_PREFIX + roomId);
+          const raw = localStorage.getItem(PREFIX + roomId);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            memoryRooms.set(roomId, parsed);
-            return parsed;
+            const p = JSON.parse(raw);
+            memoryRooms.set(roomId, p);
+            return p;
           }
         } catch (_) {}
         return memoryRooms.get(roomId) || null;
       }
 
-      function writeLocalRoom(roomId, roomData) {
-        memoryRooms.set(roomId, roomData);
+      function baseUrl() {
         try {
-          window.localStorage.setItem(STORAGE_PREFIX + roomId, JSON.stringify(roomData));
-          window.localStorage.setItem(LAST_ADMIN_KEY, roomId);
-        } catch (_) {}
-      }
-
-      async function saveRoom(roomId, roomData) {
-        writeLocalRoom(roomId, roomData);
-        if (hasRealtimeDatabase()) {
-          try {
-            const current = await fetchRtdbWithEtag(roomId);
-            await putRtdbWithIfMatch(roomId, roomData, current ? current.etag : etagCache.get(roomId));
-          } catch (err) {
-            if (err && err.code === "ETAG_CONFLICT") {
-              const latest = await fetchRtdbWithEtag(roomId);
-              await putRtdbWithIfMatch(roomId, roomData, latest ? latest.etag : null);
-            }
-          }
-        }
-      }
-
-      async function loadRoom(roomId) {
-        const local = readLocalRoom(roomId);
-        const fromHash = getHashRoomPayload();
-        if (hasRealtimeDatabase()) {
-          try {
-            const remote = await fetchRtdbWithEtag(roomId);
-            if (remote && remote.data) return remote.data;
-          } catch (_) {}
-        }
-        if (local) return local;
-        if (fromHash && fromHash.roomId === roomId) {
-          writeLocalRoom(roomId, fromHash);
-          return fromHash;
-        }
-        return null;
-      }
-
-      function watchRoom(roomId, onUpdate, onMissing) {
-        if (roomPollTimer) clearInterval(roomPollTimer);
-        const onStorage = (e) => {
-          if (e.key === STORAGE_PREFIX + roomId && e.newValue) {
-            try {
-              const parsed = JSON.parse(e.newValue);
-              memoryRooms.set(roomId, parsed);
-              onUpdate(parsed);
-            } catch (_) {}
-          }
-        };
-        window.addEventListener("storage", onStorage);
-
-        loadRoom(roomId).then((room) => {
-          if (room) onUpdate(room);
-          else onMissing();
-        });
-
-        roomPollTimer = setInterval(async () => {
-          if (hasRealtimeDatabase()) {
-            try {
-              const remote = await fetchRtdbWithEtag(roomId);
-              if (remote && remote.data) {
-                onUpdate(remote.data);
-                return;
-              }
-            } catch (_) {}
-          }
-          const latest = readLocalRoom(roomId);
-          if (latest) onUpdate(latest);
-        }, hasRealtimeDatabase() ? 2000 : 1500);
-
-        return () => {
-          window.removeEventListener("storage", onStorage);
-          if (roomPollTimer) clearInterval(roomPollTimer);
-        };
-      }
-
-      function startSnowfall() {
-        const canvas = document.getElementById("snowCanvas");
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        let w = (canvas.width = window.innerWidth);
-        let h = (canvas.height = window.innerHeight);
-        const flakes = Array.from({ length: 36 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 2.2 + 1,
-          speedY: Math.random() * 0.7 + 0.3,
-          drift: Math.random() * 0.5 - 0.25,
-          alpha: Math.random() * 0.5 + 0.2
-        }));
-        window.addEventListener("resize", () => {
-          w = canvas.width = window.innerWidth;
-          h = canvas.height = window.innerHeight;
-        });
-        function tick() {
-          ctx.clearRect(0, 0, w, h);
-          for (const f of flakes) {
-            f.y += f.speedY;
-            f.x += f.drift;
-            if (f.y > h + 8) f.y = -8;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
-            ctx.fill();
-          }
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-
-      function launchConfetti() {
-        const canvas = document.getElementById("confettiCanvas");
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const colors = ["#dc2626", "#16a34a", "#eab308", "#fef08a", "#ffffff"];
-        const pieces = Array.from({ length: 75 }, () => ({
-          x: canvas.width * 0.5 + (Math.random() - 0.5) * 180,
-          y: canvas.height * 0.42,
-          vx: (Math.random() - 0.5) * 12,
-          vy: Math.random() * -11 - 3,
-          size: Math.random() * 7 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 12
-        }));
-        let frames = 0;
-        function step() {
-          frames++;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          let active = false;
-          for (const p of pieces) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.34;
-            p.rot += p.vRot;
-            if (p.y < canvas.height + 20) active = true;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-            ctx.restore();
-          }
-          if (active && frames < 150) requestAnimationFrame(step);
-          else ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        requestAnimationFrame(step);
-      }
-
-      let soundEnabled = true;
-      let audioCtx = null;
-      function getAudioContext() {
-        if (!soundEnabled) return null;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) audioCtx = new Ctx();
-          }
-          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-          return audioCtx;
-        } catch (_) { return null; }
-      }
-
-      function playWheelTick() {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(920, now);
-          osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.055);
-        } catch (_) {}
-      }
-
-      function playCelebrationChime() {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        try {
-          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-            const now = ctx.currentTime + i * 0.09;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.11, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.46);
-          });
-        } catch (_) {}
-      }
-
-      const VIEW_IDS = ["viewOrganizerSetup", "viewOrganizerDashboard", "viewParticipant", "viewRoomFallback", "viewError"];
-      function showView(id) {
-        VIEW_IDS.forEach((v) => {
-          const el = document.getElementById(v);
-          if (el) el.classList.toggle("hidden", v !== id);
-        });
-      }
-
-      let toastTimeout = null;
-      function showToast(msg, type = "info") {
-        const banner = document.getElementById("toastBanner");
-        const text = document.getElementById("toastMessage");
-        if (!banner || !text) return;
-        text.textContent = msg;
-        banner.className = `toast toast-${type}`;
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => banner.classList.add("hidden"), 3400);
-      }
-
-      function generateToken(len = 10) {
-        const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        const arr = new Uint8Array(len);
-        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(arr);
-        else for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
-        return Array.from(arr, (b) => chars[b % chars.length]).join("");
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function copyTextToClipboard(text) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(() => {});
-          }
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          return ok;
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function getCleanBaseUrl() {
-        try {
-          const u = new URL(window.location.href);
+          const u = new URL(location.href);
           u.search = "";
           u.hash = "";
           return u.toString();
-        } catch (_) {
-          return window.location.href.split("?")[0].split("#")[0];
+        } catch (_) { return location.href.split("?")[0].split("#")[0]; }
+      }
+
+      function participantLink(room, p) {
+        const d = encodePayload(room);
+        return `${baseUrl()}?room=${encodeURIComponent(room.roomId)}&p=${encodeURIComponent(p.token)}&name=${encodeURIComponent(p.name)}${d ? `#d=${d}` : ""}`;
+      }
+
+      function dashboardLink(room) {
+        const d = encodePayload(room);
+        return `${baseUrl()}?room=${encodeURIComponent(room.roomId)}&host=1${d ? `#d=${d}` : ""}`;
+      }
+
+      function setUrl(url) {
+        try { history.replaceState({}, "", url); } catch (_) {}
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
         }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
       }
 
-      function buildParticipantUrl(roomData, participant) {
-        const base = getCleanBaseUrl();
-        const params = new URLSearchParams();
-        params.set("room", roomData.roomId);
-        params.set("p", participant.token);
-        params.set("name", participant.name);
-        const payload = encodeRoomPayload(roomData);
-        return `${base}?${params.toString()}${payload ? `#d=${payload}` : ""}`;
-      }
-
-      function buildDashboardUrl(roomData) {
-        const base = getCleanBaseUrl();
-        const params = new URLSearchParams();
-        params.set("room", roomData.roomId);
-        params.set("host", "1");
-        const payload = encodeRoomPayload(roomData);
-        return `${base}?${params.toString()}${payload ? `#d=${payload}` : ""}`;
-      }
-
-      function safeUpdateBrowserUrl(newUrl) {
-        try { window.history.replaceState({}, "", newUrl); } catch (_) {}
-      }
-
-      function showErrorView(title, desc) {
-        document.getElementById("errorTitle").textContent = title;
-        document.getElementById("errorDesc").textContent = desc;
-        showView("viewError");
-      }
-
-      let setupParticipants = [];
-      function renderSetupList() {
-        const countEl = document.getElementById("participantCount");
-        const hintEl = document.getElementById("emptyParticipantsHint");
-        const listEl = document.getElementById("setupParticipantList");
-        countEl.textContent = String(setupParticipants.length);
-        hintEl.classList.toggle("hidden", setupParticipants.length > 0);
-        listEl.innerHTML = "";
-
-        setupParticipants.forEach((entry, index) => {
-          const name = typeof entry === "string" ? entry : entry.name;
-          const wishlist = typeof entry === "object" && entry.wishlist ? entry.wishlist : "";
-          const note = typeof entry === "object" && entry.note ? entry.note : "";
-          const metaParts = [wishlist ? `🎁 ${wishlist}` : "", note ? `📝 ${note}` : ""].filter(Boolean);
-
+      function renderChips() {
+        $("participantCount").textContent = String(setupNames.length);
+        $("emptyParticipantsHint").classList.toggle("hidden", setupNames.length > 0);
+        const list = $("setupParticipantList");
+        list.innerHTML = "";
+        setupNames.forEach((name, idx) => {
           const li = document.createElement("li");
           li.className = "chip";
-          li.innerHTML = `
-            <div>
-              <span>🎄 ${escapeHtml(name)}</span>
-              ${metaParts.length ? `<span class="chip-meta">${escapeHtml(metaParts.join(" • "))}</span>` : ""}
-            </div>
-            <button type="button" class="chip-remove" aria-label="Remove ${escapeHtml(name)}">✕</button>
-          `;
-          li.querySelector(".chip-remove").addEventListener("click", () => {
-            setupParticipants.splice(index, 1);
-            renderSetupList();
+          li.innerHTML = `<span>🎄 ${escapeHtml(name)}</span><button type="button" class="chip-remove" aria-label="Remove">✕</button>`;
+          li.querySelector("button").addEventListener("click", () => {
+            setupNames.splice(idx, 1);
+            renderChips();
           });
-          listEl.appendChild(li);
+          list.appendChild(li);
         });
       }
 
-      function addParticipantNames(rawEntries) {
-        let added = 0;
-        let duplicates = 0;
-        rawEntries.forEach((raw) => {
-          const isObj = typeof raw === "object" && raw !== null;
-          const clean = String(isObj ? raw.name : raw || "").trim().replace(/\s+/g, " ");
+      function addNames(rawList) {
+        rawList.forEach((item) => {
+          const clean = String(item || "").trim().replace(/\s+/g, " ");
           if (!clean) return;
-          const exists = setupParticipants.some((p) => {
-            const pName = typeof p === "string" ? p : p.name;
-            return pName.toLowerCase() === clean.toLowerCase();
-          });
-          if (exists) { duplicates++; return; }
-          setupParticipants.push({
-            name: clean,
-            wishlist: isObj && raw.wishlist ? String(raw.wishlist).trim() : "",
-            note: isObj && raw.note ? String(raw.note).trim() : ""
-          });
-          added++;
+          if (!setupNames.some((n) => n.toLowerCase() === clean.toLowerCase())) {
+            setupNames.push(clean);
+          }
         });
-        renderSetupList();
-        if (duplicates > 0 && added === 0) showToast("That name is already on the list!", "error");
-        else if (duplicates > 0) showToast(`Added ${added} name(s); skipped ${duplicates} duplicate(s).`, "info");
+        renderChips();
       }
 
-      async function createAndOpenRoom(eventName, budgetNote, preventSelfMatch, entries) {
-        const roomId = `santa-${generateToken(8)}`;
-        const participants = entries.map((entry, idx) => {
-          const name = typeof entry === "string" ? entry : entry.name;
-          return {
-            id: `p_${idx + 1}_${generateToken(4)}`,
-            name,
-            wishlist: typeof entry === "object" && entry.wishlist ? entry.wishlist : "",
-            note: typeof entry === "object" && entry.note ? entry.note : "",
-            token: generateToken(12),
-            hasSpun: false,
-            assignedToName: null
-          };
-        });
-
-        const roomData = {
+      function createRoom(eventName, budgetNote, names) {
+        const roomId = `santa-${randToken(8)}`;
+        const participants = names.map((name, i) => ({
+          id: `p_${i + 1}_${randToken(4)}`,
+          name,
+          token: randToken(10),
+          hasSpun: false,
+          assignedToName: null
+        }));
+        const room = {
           roomId,
           eventName,
           budgetNote,
-          preventSelfMatch,
-          createdAt: Date.now(),
           participants,
           availablePool: participants.map((p) => ({ id: p.id, name: p.name }))
         };
-
-        await saveRoom(roomId, roomData);
-        safeUpdateBrowserUrl(buildDashboardUrl(roomData));
-        openOrganizerDashboard(roomId);
+        saveRoom(room);
+        setUrl(dashboardLink(room));
+        openDashboard(roomId);
       }
 
-      let activeDashboardRoom = null;
-      let stopWatchingRoom = null;
+      function openDashboard(roomId) {
+        const room = loadRoom(roomId);
+        if (!room) { showView("viewOrganizerSetup"); return; }
+        activeRoom = room;
+        $("dashEventName").textContent = room.eventName;
+        $("dashBudgetNote").textContent = room.budgetNote || "Secret Gift Exchange";
+        const spun = room.participants.filter((p) => p.hasSpun).length;
+        $("dashProgressCount").textContent = `${spun} / ${room.participants.length} spun`;
 
-      function openOrganizerDashboard(roomId) {
-        if (stopWatchingRoom) stopWatchingRoom();
-        document.getElementById("headerSubtitle").textContent = "Send each participant their private link below to spin the wheel.";
-        stopWatchingRoom = watchRoom(
-          roomId,
-          (room) => {
-            activeDashboardRoom = room;
-            renderOrganizerDashboard(room);
-            showView("viewOrganizerDashboard");
-          },
-          () => showErrorView("Exchange Not Found", "This Secret Santa room does not exist.")
-        );
-      }
-
-      function renderOrganizerDashboard(room) {
-        document.getElementById("dashEventName").textContent = room.eventName;
-        document.getElementById("dashBudgetNote").textContent = room.budgetNote || "Mystery Gift Exchange";
-        const total = room.participants.length;
-        const spunCount = room.participants.filter((p) => p.hasSpun).length;
-        document.getElementById("dashProgressCount").textContent = `${spunCount} / ${total}`;
-
-        const listEl = document.getElementById("dashLinksList");
-        listEl.innerHTML = "";
-
+        const container = $("dashLinksList");
+        container.innerHTML = "";
         room.participants.forEach((p) => {
-          const shareUrl = buildParticipantUrl(room, p);
-          const card = document.createElement("div");
-          card.className = "person-card";
-          const statusHtml = p.hasSpun
-            ? `<span class="status-tag status-drawn">✓ Drawn</span>`
-            : `<span class="status-tag status-waiting">⏳ Waiting to spin</span>`;
-
-          card.innerHTML = `
-            <div class="person-info">
-              <div class="person-top">
-                <span class="person-name">🎅 ${escapeHtml(p.name)}</span>
-                ${statusHtml}
-              </div>
-              <div class="person-sub">Dedicated link • Greets ${escapeHtml(p.name)} by name</div>
-              <div class="person-url">${escapeHtml(shareUrl)}</div>
+          const link = participantLink(room, p);
+          const row = document.createElement("div");
+          row.className = "person-card";
+          row.innerHTML = `
+            <div>
+              <span class="person-name">🎅 ${escapeHtml(p.name)}</span>
+              <span class="status-tag ${p.hasSpun ? "status-drawn" : "status-waiting"}">${p.hasSpun ? "✓ Drawn" : "⏳ Waiting"}</span>
+              <div class="person-url">${escapeHtml(link)}</div>
             </div>
             <div class="person-actions">
-              <button type="button" class="btn btn-emerald btn-sm btn-copy-link">Copy Link for ${escapeHtml(p.name)}</button>
-              <button type="button" class="btn btn-crimson btn-sm btn-copy-invite" style="box-shadow:none;">Copy Invite</button>
-              <button type="button" class="btn btn-outline btn-sm btn-open-wheel">Open Wheel</button>
+              <button type="button" class="btn btn-emerald btn-sm copy-btn">Copy Link for ${escapeHtml(p.name)}</button>
+              <button type="button" class="btn btn-outline btn-sm open-btn">Open Wheel</button>
             </div>
           `;
-
-          const copyLinkBtn = card.querySelector(".btn-copy-link");
-          copyLinkBtn.addEventListener("click", () => {
-            if (copyTextToClipboard(shareUrl)) {
-              copyLinkBtn.textContent = "Copied Link! ✓";
-              showToast(`Copied ${p.name}'s direct personal link!`, "success");
-              setTimeout(() => { copyLinkBtn.textContent = `Copy Link for ${p.name}`; }, 2000);
-            }
+          row.querySelector(".copy-btn").addEventListener("click", () => {
+            copyText(link);
+            showToast(`Copied ${p.name}'s link!`);
           });
-
-          const copyInviteBtn = card.querySelector(".btn-copy-invite");
-          copyInviteBtn.addEventListener("click", () => {
-            const msg = `🎄 ${room.eventName}!\nMerry Christmas ${p.name}! Click your personal Secret Santa link to spin the wheel:\n${shareUrl}`;
-            if (copyTextToClipboard(msg)) {
-              copyInviteBtn.textContent = "Invite Copied! ✓";
-              showToast(`Copied ${p.name}'s personalized invite message!`, "success");
-              setTimeout(() => { copyInviteBtn.textContent = "Copy Invite"; }, 2000);
-            }
+          row.querySelector(".open-btn").addEventListener("click", () => {
+            setUrl(link);
+            openParticipant(room.roomId, p.token);
           });
-
-          card.querySelector(".btn-open-wheel").addEventListener("click", () => {
-            safeUpdateBrowserUrl(shareUrl);
-            openParticipantView(room.roomId, p.token, p.name);
-          });
-
-          listEl.appendChild(card);
+          container.appendChild(row);
         });
+        showView("viewOrganizerDashboard");
       }
 
-      const MYSTERY_SLICES = [
-        { label: "Mystery Gift #1", bg: "#b91c1c", fg: "#fef9c3" },
-        { label: "Mystery Gift #2", bg: "#065f46", fg: "#ffffff" },
-        { label: "Mystery Gift #3", bg: "#ca8a04", fg: "#0f172a" },
-        { label: "Mystery Gift #4", bg: "#991b1b", fg: "#fef08a" },
-        { label: "Mystery Gift #5", bg: "#047857", fg: "#ffffff" },
-        { label: "Mystery Gift #6", bg: "#d97706", fg: "#ffffff" },
-        { label: "Mystery Gift #7", bg: "#7f1d1d", fg: "#fef9c3" },
-        { label: "Mystery Gift #8", bg: "#064e3b", fg: "#fde047" }
-      ];
-
-      let wheelRotation = 0;
-      let isSpinning = false;
-      let currentParticipantRoom = null;
-      let currentParticipantToken = null;
-
-      function drawMysteryWheel() {
-        const canvas = document.getElementById("wheelCanvas");
+      function drawWheel() {
+        const canvas = $("wheelCanvas");
         if (!canvas) return;
-        const rect = canvas.getBoundingClientRect();
-        const size = Math.max(240, Math.floor(rect.width || 320));
+        const size = Math.max(220, Math.floor(canvas.getBoundingClientRect().width || 300));
         const dpr = window.devicePixelRatio || 1;
         canvas.width = size * dpr;
         canvas.height = size * dpr;
@@ -1511,451 +631,225 @@
 
         const cx = size / 2;
         const cy = size / 2;
-        const radius = size / 2 - 4;
+        const r = size / 2 - 4;
         const arc = (Math.PI * 2) / MYSTERY_SLICES.length;
 
         ctx.clearRect(0, 0, size, size);
         for (let i = 0; i < MYSTERY_SLICES.length; i++) {
-          const startAngle = wheelRotation + i * arc;
-          const endAngle = startAngle + arc;
-          const slice = MYSTERY_SLICES[i];
-
+          const s = wheelAngle + i * arc;
+          const e = s + arc;
           ctx.beginPath();
           ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, radius, startAngle, endAngle);
+          ctx.arc(cx, cy, r, s, e);
           ctx.closePath();
-          ctx.fillStyle = slice.bg;
+          ctx.fillStyle = MYSTERY_SLICES[i].bg;
           ctx.fill();
+          ctx.strokeStyle = "rgba(253,224,71,0.5)";
           ctx.lineWidth = 2;
-          ctx.strokeStyle = "rgba(253, 224, 71, 0.55)";
           ctx.stroke();
 
           ctx.save();
           ctx.translate(cx, cy);
-          ctx.rotate(startAngle + arc / 2);
+          ctx.rotate(s + arc / 2);
           ctx.textAlign = "right";
-          ctx.fillStyle = slice.fg;
-          ctx.font = `bold ${Math.max(13, Math.floor(size * 0.048))}px sans-serif`;
-          ctx.fillText(slice.label, radius - 18, 5);
+          ctx.fillStyle = MYSTERY_SLICES[i].fg;
+          ctx.font = "bold 13px sans-serif";
+          ctx.fillText(MYSTERY_SLICES[i].label, r - 14, 5);
           ctx.restore();
         }
 
         ctx.beginPath();
-        ctx.arc(cx, cy, radius * 0.17, 0, Math.PI * 2);
+        ctx.arc(cx, cy, r * 0.17, 0, Math.PI * 2);
         ctx.fillStyle = "#fef08a";
         ctx.fill();
-        ctx.lineWidth = 4;
         ctx.strokeStyle = "#b91c1c";
+        ctx.lineWidth = 3;
         ctx.stroke();
-
-        ctx.fillStyle = "#b91c1c";
-        ctx.font = `bold ${Math.max(14, Math.floor(size * 0.06))}px sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("🎅", cx, cy + 1);
       }
 
-      function executeAtomicDraw(room, token) {
-        const participants = room.participants.map((p) => ({ ...p }));
-        const availablePool = room.availablePool.map((c) => ({ ...c }));
-        const idx = participants.findIndex((p) => p.token === token);
-        if (idx === -1) throw new Error("Participant not found.");
-        const spinner = participants[idx];
-        if (spinner.hasSpun && spinner.assignedToName) {
-          return { chosenName: spinner.assignedToName, updatedRoom: room };
-        }
+      function pickRecipient(room, spinner) {
+        let pool = room.availablePool.filter((c) => c.id !== spinner.id);
+        if (!pool.length) pool = [...room.availablePool];
+        if (!pool.length) return null;
 
-        let validCandidates = availablePool.filter((c) => (room.preventSelfMatch ? c.id !== spinner.id : true));
-        if (validCandidates.length === 0) validCandidates = [...availablePool];
-        if (validCandidates.length === 0) throw new Error("All names have already been claimed!");
-
-        if (room.preventSelfMatch) {
-          const remainingUnspun = participants.filter((p) => !p.hasSpun && p.id !== spinner.id);
-          const safeCandidates = validCandidates.filter((cand) => {
-            const poolAfterDraw = availablePool.filter((c) => c.id !== cand.id);
-            if (remainingUnspun.length === 1 && poolAfterDraw.length === 1) {
-              return remainingUnspun[0].id !== poolAfterDraw[0].id;
-            }
-            if (remainingUnspun.length === 2 && poolAfterDraw.length === 2) {
-              const [u1, u2] = remainingUnspun;
-              const [p1, p2] = poolAfterDraw;
-              return (u1.id !== p1.id && u2.id !== p2.id) || (u1.id !== p2.id && u2.id !== p1.id);
-            }
-            return true;
-          });
-          if (safeCandidates.length > 0) validCandidates = safeCandidates;
-        }
-
-        const randArr = new Uint32Array(1);
-        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(randArr);
-        else randArr[0] = Math.floor(Math.random() * 1000000);
-        const chosen = validCandidates[randArr[0] % validCandidates.length];
-
-        participants[idx] = { ...spinner, hasSpun: true, assignedToName: chosen.name, spunAt: Date.now() };
-        return {
-          chosenName: chosen.name,
-          updatedRoom: { ...room, participants, availablePool: availablePool.filter((c) => c.id !== chosen.id) }
-        };
+        const remaining = room.participants.filter((p) => !p.hasSpun && p.id !== spinner.id);
+        const safe = pool.filter((cand) => {
+          const nextPool = room.availablePool.filter((c) => c.id !== cand.id);
+          if (remaining.length === 1 && nextPool.length === 1) {
+            return remaining[0].id !== nextPool[0].id;
+          }
+          return true;
+        });
+        const choices = safe.length ? safe : pool;
+        return choices[Math.floor(Math.random() * choices.length)];
       }
 
-      async function claimRecipientForParticipant(roomId, token) {
-        const latest = (await loadRoom(roomId)) || currentParticipantRoom;
-        if (!latest) throw new Error("Room not found.");
-        const { chosenName, updatedRoom } = executeAtomicDraw(latest, token);
-        await saveRoom(roomId, updatedRoom);
-        currentParticipantRoom = updatedRoom;
-        return chosenName;
-      }
+      function openParticipant(roomId, token) {
+        const room = loadRoom(roomId);
+        if (!room) { showView("viewOrganizerSetup"); return; }
+        const me = room.participants.find((p) => p.token === token);
+        if (!me) { showView("viewOrganizerSetup"); return; }
 
-      function openParticipantView(roomId, token, urlNameHint = "") {
-        if (stopWatchingRoom) stopWatchingRoom();
-        currentParticipantToken = token;
-        if (urlNameHint) {
-          document.getElementById("headerSubtitle").textContent = `Personal Secret Santa Wheel for ${urlNameHint}`;
-        }
-        stopWatchingRoom = watchRoom(
-          roomId,
-          (room) => {
-            currentParticipantRoom = room;
-            const me = room.participants.find((p) => p.token === token);
-            if (!me) {
-              showErrorView("Invalid Participant Link", "We couldn't verify your personal participant token.");
-              return;
-            }
-            renderParticipantScreen(room, me);
-            showView("viewParticipant");
-            requestAnimationFrame(() => drawMysteryWheel());
-          },
-          () => showErrorView("Exchange Not Found", "This Secret Santa room link is invalid.")
-        );
-      }
+        activeRoom = room;
+        activeToken = token;
+        $("partNameDisplay").textContent = me.name;
+        $("partPoolStatusText").textContent = `${room.availablePool.length} of ${room.participants.length} names left in pool`;
 
-      function renderParticipantScreen(room, me) {
-        document.getElementById("partEventBadge").textContent = room.eventName;
-        document.getElementById("headerSubtitle").textContent = `Personal Secret Santa Wheel for ${me.name}`;
-        document.getElementById("partBudgetDisplay").textContent = room.budgetNote ? `🎁 ${room.budgetNote}` : "";
-
-        const remainingCount = room.availablePool.length;
-        const totalCount = room.participants.length;
-        document.getElementById("partPoolStatusText").textContent =
-          remainingCount > 0
-            ? `${remainingCount} of ${totalCount} mystery gifts remaining in the pool`
-            : `All ${totalCount} Secret Santa gifts have been claimed!`;
-
-        const wheelStage = document.getElementById("wheelStage");
-        const resultStage = document.getElementById("resultStage");
-
-        if (me.hasSpun && me.assignedToName && !isSpinning) {
-          document.getElementById("partGreetingHeading").innerHTML =
-            `Welcome back, <span class="greeting-name">${escapeHtml(me.name)}</span>! 🎄`;
-          document.getElementById("partWelcomeSubtext").textContent =
-            `Here is your Secret Santa recipient for ${room.eventName}:`;
-          wheelStage.classList.add("hidden");
-          resultStage.classList.remove("hidden");
-          document.getElementById("resultGreetingBanner").textContent = `${me.name}'s Secret Santa Match`;
-          document.getElementById("assignedRecipientName").textContent = me.assignedToName;
-
-          const noteBox = document.getElementById("resultNoteBox");
-          if (room.budgetNote) {
-            noteBox.textContent = `Reminder: ${room.budgetNote}`;
-            noteBox.classList.remove("hidden");
-          } else {
-            noteBox.classList.add("hidden");
-          }
-
-          const wishlistBox = document.getElementById("recipientWishlistBox");
-          const recipientObj = room.participants.find((p) => p.name === me.assignedToName);
-          const wishParts = [];
-          if (recipientObj && recipientObj.wishlist) wishParts.push(`🎁 ${recipientObj.name}'s Wishlist: ${recipientObj.wishlist}`);
-          if (recipientObj && recipientObj.note) wishParts.push(`📝 Gift Note: ${recipientObj.note}`);
-          if (wishParts.length > 0) {
-            wishlistBox.innerHTML = wishParts.map((line) => `<div>${escapeHtml(line)}</div>`).join("");
-            wishlistBox.classList.remove("hidden");
-          } else {
-            wishlistBox.classList.add("hidden");
-          }
-        } else if (!isSpinning) {
-          document.getElementById("partGreetingHeading").innerHTML =
-            `Merry Christmas, <span class="greeting-name">${escapeHtml(me.name)}</span>! 🎅`;
-          document.getElementById("partWelcomeSubtext").textContent =
-            `Welcome, ${me.name}! Ready to spin the Secret Santa wheel?`;
-          wheelStage.classList.remove("hidden");
-          resultStage.classList.add("hidden");
-          document.getElementById("btnSpinWheel").disabled = false;
-          document.getElementById("btnSpinText").textContent = "Spin the Wheel!";
-        }
-
-        document.getElementById("backToOrganizerWrap").classList.remove("hidden");
-        document.getElementById("btnBackToDash").onclick = () => {
-          safeUpdateBrowserUrl(buildDashboardUrl(room));
-          openOrganizerDashboard(room.roomId);
-        };
-      }
-
-      async function handleSpinClick() {
-        if (isSpinning || !currentParticipantRoom || !currentParticipantToken) return;
-        const me = currentParticipantRoom.participants.find((p) => p.token === currentParticipantToken);
-        if (!me || me.hasSpun) return;
-
-        isSpinning = true;
-        const spinBtn = document.getElementById("btnSpinWheel");
-        const spinText = document.getElementById("btnSpinText");
-        spinBtn.disabled = true;
-        spinText.textContent = "Drawing your secret match...";
-
-        let claimedName = null;
-        try {
-          claimedName = await claimRecipientForParticipant(currentParticipantRoom.roomId, currentParticipantToken);
-        } catch (err) {
-          isSpinning = false;
-          spinBtn.disabled = false;
-          spinText.textContent = "Spin the Wheel!";
-          showToast(err.message || "Could not complete draw.", "error");
-          return;
-        }
-
-        spinText.textContent = "Spinning...";
-        const startRotation = wheelRotation;
-        const targetRotation = startRotation + (6 + Math.floor(Math.random() * 3)) * Math.PI * 2 + Math.random() * Math.PI * 2;
-        const duration = 3200;
-        const startTime = performance.now();
-        const sliceArc = (Math.PI * 2) / MYSTERY_SLICES.length;
-        let lastTickIndex = Math.floor(startRotation / sliceArc);
-
-        function animateWheel(now) {
-          const t = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          wheelRotation = startRotation + (targetRotation - startRotation) * eased;
-          const idx = Math.floor(wheelRotation / sliceArc);
-          if (idx !== lastTickIndex) {
-            lastTickIndex = idx;
-            playWheelTick();
-          }
-          drawMysteryWheel();
-          if (t < 1) {
-            requestAnimationFrame(animateWheel);
-          } else {
-            isSpinning = false;
-            playCelebrationChime();
-            launchConfetti();
-            if (currentParticipantRoom) {
-              const updatedMe = currentParticipantRoom.participants.find((p) => p.token === currentParticipantToken);
-              if (updatedMe) {
-                updatedMe.hasSpun = true;
-                updatedMe.assignedToName = claimedName;
-                renderParticipantScreen(currentParticipantRoom, updatedMe);
-              }
-            }
-          }
-        }
-        requestAnimationFrame(animateWheel);
-      }
-
-      async function openRoomFallbackSelector(roomId) {
-        const room = await loadRoom(roomId);
-        if (!room) {
-          showErrorView("Exchange Not Found", "This Secret Santa room link is invalid.");
-          return;
-        }
-        document.getElementById("fallbackEventBadge").textContent = room.eventName;
-        const grid = document.getElementById("fallbackParticipantButtons");
-        grid.innerHTML = "";
-        room.participants.forEach((p) => {
-          const url = buildParticipantUrl(room, p);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "fallback-btn";
-          btn.innerHTML = `<span>🎅 ${escapeHtml(p.name)}</span><span style="font-size:0.75rem;color:#b91c1c;">Open →</span>`;
-          btn.addEventListener("click", () => {
-            safeUpdateBrowserUrl(url);
-            openParticipantView(room.roomId, p.token, p.name);
-          });
-          grid.appendChild(btn);
-        });
-        showView("viewRoomFallback");
-      }
-
-      function resetToHostSetup() {
-        if (stopWatchingRoom) stopWatchingRoom();
-        currentParticipantRoom = null;
-        currentParticipantToken = null;
-        setupParticipants = [];
-        renderSetupList();
-        safeUpdateBrowserUrl(getCleanBaseUrl());
-        document.getElementById("headerSubtitle").textContent = "Spin the mystery holiday wheel to claim your secret recipient!";
-        showView("viewOrganizerSetup");
-      }
-
-      function bindUIEvents() {
-        updateDbStatusBadge();
-
-        const guideModal = document.getElementById("firebaseGuideModal");
-        document.getElementById("btnOpenFirebaseGuide").addEventListener("click", () => guideModal.classList.remove("hidden"));
-        document.getElementById("btnCloseFirebaseGuide").addEventListener("click", () => guideModal.classList.add("hidden"));
-        document.getElementById("btnDismissFirebaseGuide").addEventListener("click", () => guideModal.classList.add("hidden"));
-        guideModal.addEventListener("click", (e) => { if (e.target === guideModal) guideModal.classList.add("hidden"); });
-
-        document.getElementById("btnHeaderHostExchange").addEventListener("click", () => {
-          resetToHostSetup();
-          showToast("Start building your own Secret Santa exchange!", "info");
-        });
-        document.getElementById("btnParticipantHostExchange").addEventListener("click", () => {
-          resetToHostSetup();
-          showToast("Create your own Secret Santa exchange!", "info");
-        });
-        document.getElementById("toastClose").addEventListener("click", () => {
-          document.getElementById("toastBanner").classList.add("hidden");
-        });
-
-        const nameInput = document.getElementById("inputParticipantName");
-        const wishInput = document.getElementById("inputParticipantWishlist");
-        const noteInput = document.getElementById("inputParticipantNote");
-
-        document.getElementById("btnAddParticipant").addEventListener("click", () => {
-          if (!nameInput.value.trim()) {
-            showToast("Please type a name first.", "error");
-            nameInput.focus();
-            return;
-          }
-          addParticipantNames([{
-            name: nameInput.value,
-            wishlist: wishInput ? wishInput.value : "",
-            note: noteInput ? noteInput.value : ""
-          }]);
-          nameInput.value = "";
-          if (wishInput) wishInput.value = "";
-          if (noteInput) noteInput.value = "";
-          nameInput.focus();
-        });
-
-        nameInput.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            document.getElementById("btnAddParticipant").click();
-          }
-        });
-
-        const bulkBox = document.getElementById("bulkAddBox");
-        const bulkTextarea = document.getElementById("textareaBulkNames");
-        document.getElementById("btnToggleBulk").addEventListener("click", () => {
-          bulkBox.classList.toggle("hidden");
-          if (!bulkBox.classList.contains("hidden")) bulkTextarea.focus();
-        });
-        document.getElementById("btnCancelBulk").addEventListener("click", () => {
-          bulkBox.classList.add("hidden");
-          bulkTextarea.value = "";
-        });
-        document.getElementById("btnApplyBulk").addEventListener("click", () => {
-          if (!bulkTextarea.value.trim()) {
-            showToast("Paste at least one name first.", "error");
-            return;
-          }
-          addParticipantNames(bulkTextarea.value.split(/[\n,;]+/));
-          bulkTextarea.value = "";
-          bulkBox.classList.add("hidden");
-        });
-
-        document.getElementById("btnCreateRoom").addEventListener("click", async () => {
-          const eventName = document.getElementById("inputEventName").value.trim();
-          const budgetNote = document.getElementById("inputBudgetNote").value.trim();
-          const preventSelfMatch = document.getElementById("toggleNoSelfMatch").checked;
-
-          if (!eventName) {
-            showToast("Please give your Secret Santa exchange a name.", "error");
-            return;
-          }
-          if (setupParticipants.length < 3) {
-            showToast("Please add at least 3 participants for Secret Santa!", "error");
-            return;
-          }
-
-          await createAndOpenRoom(eventName, budgetNote, preventSelfMatch, [...setupParticipants]);
-          showToast("Secret Santa created! Share each person's private link.", "success");
-        });
-
-        document.getElementById("btnQuickDemo").addEventListener("click", async () => {
-          await createAndOpenRoom("North Pole Demo Exchange", "$25 Limit • Christmas Eve", true, ["Holly", "Nick", "Noelle", "Buddy"]);
-          showToast("Demo room ready! Click 'Open Wheel' on any player to test.", "success");
-        });
-
-        document.getElementById("btnCopyAdminLink").addEventListener("click", () => {
-          if (activeDashboardRoom && copyTextToClipboard(buildDashboardUrl(activeDashboardRoom))) {
-            showToast("Admin dashboard link copied!", "success");
-          }
-        });
-
-        document.getElementById("btnCopyAllLinks").addEventListener("click", () => {
-          if (!activeDashboardRoom) return;
-          const lines = activeDashboardRoom.participants.map(
-            (p) => `${p.name}: ${buildParticipantUrl(activeDashboardRoom, p)}`
-          );
-          if (copyTextToClipboard(`🎄 ${activeDashboardRoom.eventName} — Secret Santa Links:\n\n${lines.join("\n")}`)) {
-            showToast("All personalized participant links copied!", "success");
-          }
-        });
-
-        document.getElementById("btnNewExchange").addEventListener("click", resetToHostSetup);
-        document.getElementById("btnGoHome").addEventListener("click", resetToHostSetup);
-        document.getElementById("btnSpinWheel").addEventListener("click", handleSpinClick);
-
-        document.getElementById("btnToggleSound").addEventListener("click", () => {
-          soundEnabled = !soundEnabled;
-          document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
-          document.getElementById("soundLabel").textContent = soundEnabled ? "Sound On" : "Sound Off";
-        });
-
-        window.addEventListener("resize", () => {
-          if (!document.getElementById("viewParticipant").classList.contains("hidden")) drawMysteryWheel();
-        });
-      }
-
-      function initApp() {
-        startSnowfall();
-        bindUIEvents();
-        renderSetupList();
-
-        const params = new URLSearchParams(window.location.search);
-        const roomId = params.get("room");
-        const participantToken = params.get("p");
-        const participantName = params.get("name") || "";
-        const isHost = params.get("host") === "1" || Boolean(params.get("admin"));
-
-        const hashRoom = getHashRoomPayload();
-        if (hashRoom && hashRoom.roomId && !readLocalRoom(hashRoom.roomId)) {
-          writeLocalRoom(hashRoom.roomId, hashRoom);
-        }
-
-        if (roomId && participantToken) {
-          openParticipantView(roomId, participantToken, participantName);
-        } else if (roomId && isHost) {
-          openOrganizerDashboard(roomId);
-        } else if (roomId) {
-          openRoomFallbackSelector(roomId);
+        if (me.hasSpun && me.assignedToName) {
+          $("wheelStage").classList.add("hidden");
+          $("resultStage").classList.remove("hidden");
+          $("assignedRecipientName").textContent = me.assignedToName;
         } else {
-          try {
-            const lastId = window.localStorage.getItem(LAST_ADMIN_KEY);
-            if (lastId) {
-              const cached = readLocalRoom(lastId);
-              if (cached && cached.eventName) {
-                const banner = document.getElementById("resumeRoomCard");
-                document.getElementById("resumeRoomLabel").textContent = `Resume "${cached.eventName}" link dashboard`;
-                banner.classList.remove("hidden");
-                document.getElementById("btnResumeRoom").onclick = () => {
-                  safeUpdateBrowserUrl(buildDashboardUrl(cached));
-                  openOrganizerDashboard(cached.roomId);
-                };
-              }
-            }
-          } catch (_) {}
-          showView("viewOrganizerSetup");
+          $("wheelStage").classList.remove("hidden");
+          $("resultStage").classList.add("hidden");
+          $("btnSpinWheel").disabled = false;
+          $("btnSpinText").textContent = "Spin the Wheel!";
         }
+
+        showView("viewParticipant");
+        requestAnimationFrame(drawWheel);
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initApp);
-      } else {
-        initApp();
+      function handleSpin() {
+        if (spinning || !activeRoom || !activeToken) return;
+        const room = loadRoom(activeRoom.roomId) || activeRoom;
+        const idx = room.participants.findIndex((p) => p.token === activeToken);
+        if (idx === -1 || room.participants[idx].hasSpun) return;
+
+        const chosen = pickRecipient(room, room.participants[idx]);
+        if (!chosen) { showToast("No names left in pool!", true); return; }
+
+        spinning = true;
+        $("btnSpinWheel").disabled = true;
+        $("btnSpinText").textContent = "Spinning...";
+
+        const start = wheelAngle;
+        const target = start + Math.PI * 10 + Math.random() * Math.PI * 2;
+        const t0 = performance.now();
+        const dur = 2800;
+
+        function step(now) {
+          const t = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          wheelAngle = start + (target - start) * ease;
+          drawWheel();
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            room.participants[idx].hasSpun = true;
+            room.participants[idx].assignedToName = chosen.name;
+            room.availablePool = room.availablePool.filter((c) => c.id !== chosen.id);
+            saveRoom(room);
+            setUrl(participantLink(room, room.participants[idx]));
+            spinning = false;
+            openParticipant(room.roomId, activeToken);
+          }
+        }
+        requestAnimationFrame(step);
       }
+
+      function startSnow() {
+        const c = $("snowCanvas");
+        if (!c) return;
+        const ctx = c.getContext("2d");
+        let w = (c.width = innerWidth);
+        let h = (c.height = innerHeight);
+        const flakes = Array.from({ length: 30 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 1,
+          v: Math.random() * 0.6 + 0.3
+        }));
+        addEventListener("resize", () => { w = c.width = innerWidth; h = c.height = innerHeight; });
+        (function loop() {
+          ctx.clearRect(0, 0, w, h);
+          flakes.forEach((f) => {
+            f.y += f.v;
+            if (f.y > h) f.y = -4;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,255,255,0.45)";
+            ctx.fill();
+          });
+          requestAnimationFrame(loop);
+        })();
+      }
+
+      function init() {
+        startSnow();
+        renderChips();
+
+        $("toastClose").addEventListener("click", () => $("toastBanner").classList.add("hidden"));
+
+        $("btnAddParticipant").addEventListener("click", () => {
+          const val = $("inputParticipantName").value.trim();
+          if (!val) { showToast("Enter a name first.", true); return; }
+          addNames([val]);
+          $("inputParticipantName").value = "";
+          $("inputParticipantName").focus();
+        });
+
+        $("inputParticipantName").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); $("btnAddParticipant").click(); }
+        });
+
+        $("btnToggleBulk").addEventListener("click", () => $("bulkAddBox").classList.toggle("hidden"));
+        $("btnCancelBulk").addEventListener("click", () => { $("bulkAddBox").classList.add("hidden"); $("textareaBulkNames").value = ""; });
+        $("btnApplyBulk").addEventListener("click", () => {
+          addNames($("textareaBulkNames").value.split(/[\n,;]+/));
+          $("textareaBulkNames").value = "";
+          $("bulkAddBox").classList.add("hidden");
+        });
+
+        $("btnCreateRoom").addEventListener("click", () => {
+          const ev = $("inputEventName").value.trim() || "2026 Secret Santa";
+          const note = $("inputBudgetNote").value.trim();
+          if (setupNames.length < 3) {
+            showToast("Add at least 3 participants first.", true);
+            return;
+          }
+          createRoom(ev, note, [...setupNames]);
+        });
+
+        $("btnQuickDemo").addEventListener("click", () => {
+          createRoom("North Pole Demo", "$25 Limit", ["Thomas", "Colin", "Wade", "Holly"]);
+        });
+
+        $("btnCopyAllLinks").addEventListener("click", () => {
+          if (!activeRoom) return;
+          const out = activeRoom.participants.map((p) => `${p.name}: ${participantLink(activeRoom, p)}`).join("\n");
+          copyText(out);
+          showToast("Copied all participant links!");
+        });
+
+        $("btnNewExchange").addEventListener("click", () => {
+          setupNames = [];
+          renderChips();
+          setUrl(baseUrl());
+          showView("viewOrganizerSetup");
+        });
+
+        $("btnSpinWheel").addEventListener("click", handleSpin);
+        $("btnBackToDash").addEventListener("click", () => {
+          if (!activeRoom) return;
+          setUrl(dashboardLink(activeRoom));
+          openDashboard(activeRoom.roomId);
+        });
+
+        const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+        const hashRoom = decodePayload(hashParams.get("d"));
+        if (hashRoom) saveRoom(hashRoom);
+
+        const q = new URLSearchParams(location.search);
+        const roomId = q.get("room");
+        const pToken = q.get("p");
+        if (roomId && pToken) openParticipant(roomId, pToken);
+        else if (roomId && q.get("host") === "1") openDashboard(roomId);
+        else showView("viewOrganizerSetup");
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
     })();
   </script>
 </body>
